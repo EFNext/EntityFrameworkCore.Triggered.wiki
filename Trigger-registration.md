@@ -11,7 +11,7 @@ public class RemoveEmailAddressesFromCommentContent : IBeforeSaveTrigger<Comment
 {
     private List<string> _foundEmailAddresses;
 
-    public Task BeforeSave(ITriggerContext<BlogPost> context, CancellationToken cancellationToken)
+    public Task BeforeSave(ITriggerContext<Comment> context, CancellationToken cancellationToken)
     {
         if (context.ChangeType is ChangeType.Added or ChangeType.Modified)
         {
@@ -19,7 +19,7 @@ public class RemoveEmailAddressesFromCommentContent : IBeforeSaveTrigger<Comment
         }
     }
 
-    public Task AfterSave(ITriggerContext<BlogPost> context, CancellationToken cancellationToken)
+    public Task AfterSave(ITriggerContext<Comment> context, CancellationToken cancellationToken)
     {
         if (_foundEmailAddresses != null) 
         {
