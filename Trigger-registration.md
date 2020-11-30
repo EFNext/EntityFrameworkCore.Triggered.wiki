@@ -9,7 +9,12 @@ What if you want to implement multiple triggers? Lets say we have a trigger as s
 ```csharp
 public class RemoveEmailAddressesFromCommentContent : IBeforeSaveTrigger<Comment>, IAfterSaveTrigger<Comment>
 {
+    private readonly IEmailService _emailService;
     private List<string> _foundEmailAddresses;
+
+    public RemoveEmailAddressesFromCommentContent(IEmailService emailService) {
+        this._emailService = emailService;
+    }
 
     public Task BeforeSave(ITriggerContext<Comment> context, CancellationToken cancellationToken)
     {
