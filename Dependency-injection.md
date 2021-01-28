@@ -4,7 +4,7 @@ Triggers shine in combination with DI. When configured, triggers are resolved fr
 services.AddDbContext<MyDbContext>(options => options.UseTriggers())
 ```
 
-Will not need any additional setup out of the box, however when you change the lifetime of a DbContext (or use Pooled DbContexts) then the `ApplicationServiceProvider` used by EFCore internally will likely not be the save ServiceProvider that was used to resolve the instance of the DbContext. In order to achieve this, there are a few additional options:
+Will not need any additional setup out of the box, however when you change the lifetime of a DbContext (or use Pooled DbContexts) then the `ApplicationServiceProvider` used by EFCore internally will likely not be the ServiceProvider that was used to resolve the instance of the DbContext. In order to achieve this, there are a few additional options:
 
 - Use `services.AddTriggeredDbContext<MyDbContext>()` instead of `services.AddDbContext<MyDbContext>()` (with overloads for pooled/factory registrations also available).
 - TriggeredDbContext implements a constructor overload that accepts an IServiceProvider. Your derived class can implement a constructor that accepts an IServiceProvider as well and forward that to the base class constructor. This will make sure that when you use DependencyInjection through `services.AddDbContext<MyTriggeredDbContext>()`, the ServiceProvider that is used to resolve the DbContext will be sent in as an argument for the ServiceProvider. Note that this does not work for pooled contexts since those are shared and essentially behave as a singleton.
