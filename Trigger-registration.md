@@ -47,7 +47,7 @@ Sometimes you just want to register all triggers automatically, this can be acco
 ```csharp
 void RegisterAssemblyTriggers(Type genericTriggerType)
 {
-    var triggerCandidates = typeof(ServiceCollectionExtensions)
+    var triggerCandidates = typeof(Program)
         .Assembly
         .GetTypes()
         .Where(x => x.IsClass);
