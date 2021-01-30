@@ -28,7 +28,7 @@ public class RemoveEmailAddressesFromCommentContent : IBeforeSaveTrigger<Comment
     {
         if (_foundEmailAddresses != null) 
         {
-            _emailSevice.SendEmail(context.AuthorEmailAddress, "For your protectection, we've removed the following email addresses: " + string.Join(", ", _foundEmailAddresses));
+            _emailSevice.SendEmail(context.AuthorEmailAddress, "Never leak your email address like that! We've removed the following email addresses: " + string.Join(", ", _foundEmailAddresses));
         }
     }
 }
