@@ -1,3 +1,7 @@
+| :warning: WARNING          |
+|:---------------------------|
+| The content in this article may be outdated with the release of V2.3.0 |
+
 Triggers are registered either with the DbContext- or with a dependency injection container. Assuming that you're using DI:
 
 ```csharp
