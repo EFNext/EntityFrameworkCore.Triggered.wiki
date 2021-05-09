@@ -1,3 +1,7 @@
+| :warning: WARNING          |
+|:---------------------------|
+| The content in this article may be outdated with the release of V2.3.0 |
+
 Triggers shine in combination with DI. When configured, triggers are resolved from the same `ServiceProvider` that was used to resolve your `DbContext`. This means that lifetimes are shared between triggers and your services. For this to work, you'll have to ensure that EntityFrameworkCore.Triggered is able to resolve the `IServiceProvider` used to obtain the `DbContext` instance. Mostly this happens automatically as:
 
 ```csharp
